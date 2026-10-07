@@ -7,6 +7,7 @@ import { ThemeProvider } from '@/components/layout/theme-provider';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { AmbientBackground } from '@/components/three/ambient-background';
+import { CONTENT_SECURITY_POLICY } from '@/lib/csp';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
@@ -26,7 +27,11 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
   },
-  twitter: { card: 'summary_large_image', title: siteConfig.title, description: siteConfig.description },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
   robots: { index: true, follow: true },
   // basePath isn't auto-applied to metadata icons under static export, so prefix it.
   icons: {
@@ -47,6 +52,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${mono.variable}`}>
+      <head>
+        <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
+      </head>
       <body className="min-h-dvh font-sans">
         <ThemeProvider>
           <AmbientBackground />

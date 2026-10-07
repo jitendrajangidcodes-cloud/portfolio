@@ -1,0 +1,4 @@
+## Security hardening (2026-10-07)
+
+### P1 — meta CSP compatible with the static export [BUILT-AWAITING-VERIFY]
+Build passes, typecheck and 7 tests pass, headless Chrome showed no CSP violations on three pages. Not yet checked on the deployed Pages site.

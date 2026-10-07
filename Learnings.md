@@ -26,3 +26,5 @@ export — `next start` is unsupported with `output: 'export'`.
 `src/content/generated/github.json` is NOT gitignored — it is the build-safe fallback when the
 GitHub sync can't run (e.g. offline, rate-limited). `scripts/fetch-github.mjs` overwrites it at build
 time (`prebuild`). Do not add it to `.gitignore`.
+
+The site sets its Content-Security-Policy through a meta tag (`src/lib/csp.ts`, rendered in `src/app/layout.tsx`) because GitHub Pages cannot send headers; meta CSP ignores `frame-ancestors`. `script-src` keeps `'unsafe-inline'` because the static export inlines Next.js bootstrap scripts with no nonce. Headless Chrome on `/`, `/projects/` and `/contact/` showed no CSP violations; if a new feature loads scripts, fonts or connections from another origin, extend the policy there.
