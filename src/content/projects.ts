@@ -9,30 +9,6 @@ import type { Project } from '@/types/content';
  */
 export const projects: Project[] = [
   {
-    slug: 'cards',
-    name: 'Cards',
-    tagline: 'Offline, biometric-locked vault for payment cards with on-device OCR.',
-    description:
-      'A security-hardened mobile vault for payment cards. Scan the front and back of a card ' +
-      'with the camera, extract details automatically via on-device OCR, and store everything ' +
-      'in a fully encrypted, biometric-locked local vault. No network, no cloud, no analytics — ' +
-      'the data never leaves the device.',
-    status: 'active',
-    period: '2025',
-    platforms: ['android'],
-    stack: ['Flutter', 'Dart', 'On-device OCR', 'Encryption', 'Biometrics'],
-    weight: 95,
-    featured: true,
-    highlights: [
-      'Fully offline — no network calls, no telemetry',
-      'On-device OCR auto-extracts card details from camera scans',
-      'Encrypted storage gated behind biometric authentication',
-    ],
-    cover: 'https://store.pnsjy.in/assets/icons/cards.png',
-    accent: 'from-indigo-500/30 to-violet-500/10',
-    links: [],
-  },
-  {
     slug: 'reminder-app',
     name: 'Reminder',
     tagline: 'A reminder app that behaves like a real alarm clock — even from a locked screen.',
