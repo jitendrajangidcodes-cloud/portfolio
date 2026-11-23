@@ -7,6 +7,7 @@ import { ThemeProvider } from '@/components/layout/theme-provider';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { AmbientBackground } from '@/components/three/ambient-background';
+import { DiagnosticsTelemetry } from '@/components/telemetry';
 import { CONTENT_SECURITY_POLICY } from '@/lib/csp';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
       </head>
       <body className="min-h-dvh font-sans">
+        <DiagnosticsTelemetry />
         <ThemeProvider>
           <AmbientBackground />
           {/* Skip link for keyboard & screen-reader users. */}

@@ -7,7 +7,7 @@ export const CONTENT_SECURITY_POLICY = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' https://fleet.pnsjy.in",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "object-src 'none'",
